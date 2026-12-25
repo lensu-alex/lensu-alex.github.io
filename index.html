@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study hubs · Computer Science, year 1</title>
+<meta name="description" content="Study sites for first-year Computer Science at the University of Bucharest: Python, Algebra, Calculus, Computer Systems Architecture, Tools and Techniques.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'><path fill='%232a5f92' d='M0 0h5v1H0z'/><path fill='%2334519a' d='M0 1h5v1H0z'/><path fill='%23a3432b' d='M0 2h5v1H0z'/><path fill='%231c6b57' d='M0 3h5v1H0z'/><path fill='%2338383a' d='M0 4h5v1H0z'/></svg>">
+<style>
+:root { --bg: #f5f2ea; --ink: #1f1d1a; --muted: #6a655b; --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141513; --ink: #ecebe5; --muted: #a3a097; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); }
+header { padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 72px) clamp(22px, 4vw, 44px); }
+h1 { margin: 0; font: 600 clamp(38px, 7vw, 84px)/1 var(--serif); letter-spacing: -.02em; }
+header p { margin: 14px 0 0; color: var(--muted); font-size: 18px; max-width: 56ch; }
+.hub { position: relative; overflow: hidden; background: var(--c); color: #fff; padding: clamp(24px, 3.6vw, 46px) clamp(20px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: end; }
+.hub h2 { margin: 0; font: 600 clamp(42px, 8.4vw, 112px)/.95 var(--serif); letter-spacing: -.025em; }
+.hub h2 a { color: inherit; text-decoration: none; }
+.hub h2 a::after { content: ''; position: absolute; inset: 0; }   /* the whole band is the link */
+.hub .full { margin: 12px 0 0; font-size: 17px; }
+.mark { position: absolute; right: clamp(12px, 4vw, 64px); top: 50%; transform: translateY(-50%); font: 700 clamp(120px, 24vw, 330px)/1 var(--mono); color: #fff; opacity: .1; pointer-events: none; user-select: none; transition: opacity .2s; }
+.hub:hover .mark { opacity: .2; }
+.links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 460px; }
+.links a { color: #fff; text-decoration: none; padding: 9px 15px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 9px; font-size: 15px; background: var(--c); }
+.links a:hover { background: #fff; color: #1f1d1a; }
+.links .go { background: #fff; color: #1f1d1a; border-color: #fff; font-weight: 600; }
+.links .go:hover { background: #f5f2ea; }
+.soon { opacity: .9; } .soon .full::after { content: ' · opening soon'; font-weight: 600; }
+a:focus-visible { outline: 3px solid #ffd95a; outline-offset: 2px; } .hub h2 a:focus-visible { outline: none; } .hub h2 a:focus-visible::after { outline: 4px solid #ffd95a; outline-offset: -8px; }
+footer { padding: 30px clamp(20px, 5vw, 72px) 60px; color: var(--muted); font-size: 15px; } footer a { color: inherit; }
+@media (max-width: 860px) { .hub { grid-template-columns: 1fr; } .links { justify-content: flex-start; } }
+@media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Study hubs</h1>
+  <p>Computer Science, year 1, University of Bucharest. Pick a subject: lectures explained, quizzes, exercises and practice exams.</p>
+</header>
+<main id="hubs"></main>
+<footer>Timetable and teachers: <a href="https://151fmi.com/">151fmi.com</a>. Your progress is saved in this browser.</footer>
+<script>
+// key = the prefix each hub uses in localStorage (all hubs share this address, so their progress can be read here)
+const HUBS = [
+  { url: '/python-study-hub/', key: 'pa', name: 'Python', mark: 'py', c: '#2a5f92', full: 'Algorithms Programming', soon: true, links: [['Learn', 'python.html'], ['Lab tests', 'python.html#/tests'], ['Exams', 'exams.html']] },
+  { url: '/algebra-study-hub/', key: 'alg', name: 'Algebra', mark: '∈', c: '#4a4391', full: 'Algebraic Structures in Computer Science', links: [['Exercises', '#/drills'], ['Flashcards', '#/cards'], ['Tests', 'exams.html']] },
+  { url: '/calculus-study-hub/', key: 'calc', name: 'Calculus', mark: '∫', c: '#a3432b', full: 'Differential and Integral Calculus', links: [['Exercises', '#/drills'], ['Flashcards', '#/cards'], ['Tests', 'exams.html']] },
+  { url: '/csa-study-hub/', key: 'csa', name: 'Architecture', mark: '0x', c: '#1c6b57', full: 'Computer Systems Architecture', links: [['Assembly', 'asm.html'], ['RISC-V', 'rv.html'], ['Colocviu', 'colocviu.html'], ['Exams', 'exams.html']] },
+  { url: '/ttcs-study-hub/', key: 'ttcs', name: 'Tools', mark: '$_', c: '#38383a', full: 'Tools and Techniques in Computer Science', links: [['Flashcards', '#/cards'], ['Podcast', '#/podcast'], ['Exams', 'exams.html']] },
+];
+const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+document.getElementById('hubs').innerHTML = HUBS.map(h => {
+  const last = h.soon ? null : read(h.key + '.last');
+  const ok = last && /^\w+$/.test(last.id) && Number.isInteger(last.n);
+  const go = ok ? `<a class="go" href="${h.url}#/doc/${last.id}/${last.n}">Continue reading, page ${last.n}</a>` : '';
+  return `<section class="hub${h.soon ? ' soon' : ''}" style="--c:${h.c}"><span class="mark" aria-hidden="true">${h.mark}</span>
+    <div><h2>${h.soon ? h.name : `<a href="${h.url}">${h.name}</a>`}</h2><p class="full">${h.full}</p></div>
+    ${h.soon ? '' : `<nav class="links" aria-label="${h.name}">${go}${h.links.map(l => `<a href="${h.url}${l[1]}">${l[0]}</a>`).join('')}</nav>`}</section>`;
+}).join('');
+</script>
+<noscript><ul><li><a href="/python-study-hub/">Python</a></li><li><a href="/algebra-study-hub/">Algebra</a></li><li><a href="/calculus-study-hub/">Calculus</a></li><li><a href="/csa-study-hub/">Computer Systems Architecture</a></li><li><a href="/ttcs-study-hub/">Tools and Techniques</a></li></ul></noscript>
+</body>
+</html>
