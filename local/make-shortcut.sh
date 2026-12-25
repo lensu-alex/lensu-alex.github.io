@@ -1,9 +1,9 @@
 #!/bin/sh
-# Put one "Study Hubs" shortcut on the Desktop (macOS: a small app; Linux: a .desktop launcher). Run once per laptop.
+# Put one "Exam Prep" shortcut on the Desktop (macOS: a small app; Linux: a .desktop launcher). Run once per laptop.
 HERE=$(cd "$(dirname "$0")" && pwd)
 DESK=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")
 if [ "$(uname)" = Darwin ]; then
-  APP="$DESK/Study Hubs.app"
+  APP="$DESK/Exam Prep.app"
   rm -rf "$APP"
   osacompile -o "$APP" -e "do shell script quoted form of \"$HERE/start.sh\" & \" >/dev/null 2>&1\""
   T=$(mktemp -d)/icon.iconset; mkdir -p "$T"
@@ -16,11 +16,11 @@ if [ "$(uname)" = Darwin ]; then
   codesign --force -s - "$APP" 2>/dev/null; touch "$APP"
   echo "Created $APP"
 else
-  F="$DESK/study-hubs.desktop"
+  F="$DESK/exam-prep.desktop"
   cat > "$F" <<EOT
 [Desktop Entry]
 Type=Application
-Name=Study Hubs
+Name=Exam Prep
 Comment=All subjects, exams corrected by Claude
 Exec=sh "$HERE/start.sh"
 Icon=$HERE/icon.png

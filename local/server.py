@@ -74,7 +74,7 @@ class Handler(SimpleHTTPRequestHandler):
             return self.reply(403, {"error": "only from the study hub pages on this computer"})
         path, _, query = self.path.partition("?")
         name, _, rest = path.lstrip("/").partition("/")
-        if any(p.startswith(".") for p in unquote(path).split("/")) or name == "local":
+        if any(p.startswith(".") for p in unquote(path).split("/")) or (name == "local" and rest not in ("icon.svg", "icon.png")):
             return self.reply(404, {"error": "unknown"})
         if name in HUBS:
             if path == "/" + name:

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Start the study hubs on this computer (if they aren't running yet) and open the front page, or the page given as $1.
-# Used by the "Study Hubs" shortcut on macOS and Linux. Log: ~/.cache/study-hubs/server.log
+# Used by the "Exam Prep" shortcut on macOS and Linux. Log: ~/.cache/study-hubs/server.log
 HERE=$(cd "$(dirname "$0")" && pwd)
 PORT=8640
 URL="http://localhost:$PORT/$1"
