@@ -5,7 +5,7 @@ DESK=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")
 if [ "$(uname)" = Darwin ]; then
   # Built and signed in a temporary folder: signing fails on a Desktop that iCloud syncs.
   W=$(mktemp -d); APP="$W/Exam Prep.app"
-  osacompile -o "$APP" -e "do shell script quoted form of \"$HERE/start.sh\" & \" >/dev/null 2>&1\""
+  osacompile -o "$APP" -e "do shell script \"sh \" & quoted form of \"$HERE/start.sh\" & \" >/dev/null 2>&1\""
   T="$W/icon.iconset"; mkdir -p "$T"
   for s in 16 32 128 256 512; do
     sips -z $s $s "$HERE/icon.png" --out "$T/icon_${s}x$s.png" >/dev/null
