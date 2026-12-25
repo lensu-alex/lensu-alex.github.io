@@ -29,6 +29,7 @@ header p { margin: 14px 0 0; color: var(--muted); font-size: 18px; max-width: 56
 .links .go:hover { background: #f5f2ea; }
 .soon { opacity: .9; } .soon .full::after { content: ' · opening soon'; font-weight: 600; }
 a:focus-visible { outline: 3px solid #ffd95a; outline-offset: 2px; } .hub h2 a:focus-visible { outline: none; } .hub h2 a:focus-visible::after { outline: 4px solid #ffd95a; outline-offset: -8px; }
+#mine { margin: 22px 0 0; } #mine a { display: inline-block; padding: 11px 18px; border-radius: 9px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 16px; }
 footer { padding: 30px clamp(20px, 5vw, 72px) 60px; color: var(--muted); font-size: 15px; } footer a { color: inherit; }
 @media (max-width: 860px) { .hub { grid-template-columns: 1fr; } .links { justify-content: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
@@ -38,6 +39,7 @@ footer { padding: 30px clamp(20px, 5vw, 72px) 60px; color: var(--muted); font-si
 <header>
   <h1>Study hubs</h1>
   <p>Computer Science, year 1, University of Bucharest. Pick a subject: lectures explained, quizzes, exercises and practice exams.</p>
+  <p id="mine" hidden></p>
 </header>
 <main id="hubs"></main>
 <footer>Timetable and teachers: <a href="https://151fmi.com/">151fmi.com</a>. Your progress is saved in this browser.</footer>
@@ -59,6 +61,21 @@ document.getElementById('hubs').innerHTML = HUBS.map(h => {
     <div><h2>${h.soon ? h.name : `<a href="${h.url}">${h.name}</a>`}</h2><p class="full">${h.full}</p></div>
     ${h.soon ? '' : `<nav class="links" aria-label="${h.name}">${go}${h.links.map(l => `<a href="${h.url}${l[1]}">${l[0]}</a>`).join('')}</nav>`}</section>`;
 }).join('');
+
+// The owner's own button. It appears only in a browser that was once opened through the owner's private app, which adds
+// #me=<its address>; only the fingerprint of that address is kept here. The app itself asks for a login.
+(async () => {
+  const me = /^#me=([a-z0-9.-]+)$/.exec(location.hash);
+  if (me) history.replaceState(null, '', location.pathname);
+  let host = me && me[1];
+  try { host = host || localStorage.getItem('hubs.me'); } catch (e) {}
+  if (!host || !window.crypto || !crypto.subtle) return;
+  const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(host)));
+  if ([...sum].map(b => b.toString(16).padStart(2, '0')).join('') !== 'f0c9ba62725fcab337864130d7c16a8fb1972825313d8f45489d19556f5636c8') return;
+  try { localStorage.setItem('hubs.me', host); } catch (e) {}
+  const a = document.createElement('a'), p = document.getElementById('mine');
+  a.href = 'https://' + host + '/update'; a.textContent = 'Check for new lessons'; p.append(a); p.hidden = false;
+})();
 </script>
 <noscript><ul><li><a href="/python-study-hub/">Python</a></li><li><a href="/algebra-study-hub/">Algebra</a></li><li><a href="/calculus-study-hub/">Calculus</a></li><li><a href="/csa-study-hub/">Computer Systems Architecture</a></li><li><a href="/ttcs-study-hub/">Tools and Techniques</a></li></ul></noscript>
 </body>
