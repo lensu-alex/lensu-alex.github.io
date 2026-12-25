@@ -1,7 +1,15 @@
 # Handoff
-Front page of https://lensu-alex.github.io/ : one band per study hub, links into each, and "Continue reading" from the hubs'
-localStorage (same address, key prefixes pa / alg / calc / csa / ttcs). One file, index.html, no build.
-New hub = one line in HUBS and one in the noscript list (`soon: true` shows it as "opening soon").
-**Next:** add the Web Technologies hub (web-study-hub) once it is live.
 
-**Owner's button (2026-12-25):** "Check for new lessons" shows only in browsers that opened `/update?setup` in the claude-remote app once (stored as `hubs.me`; the page keeps only a SHA-256 of the app's address). It opens the app's `/update`, which starts a Claude task on the laptop that is on (`remote on`), using the skill `update-study-hubs` in ~/.claude-sync/skills (sources and last seen state: `check-sources.py`, `sources.json`).
+Front page of all study hubs: https://lensu-alex.github.io/ (this repo, `index.html`, no build step).
+
+- **Page:** `HUBS` lists the subjects (plus the `<noscript>` list); `DRAW` has one small drawing per subject that follows the pointer.
+  "Continue" comes from each hub's `<key>.last` in localStorage. Font: Schibsted Grotesk (OFL, `fonts/`).
+- **Local version (`local/`):** `start.sh` starts `server.py` on http://localhost:8640: this page plus every `../<name>-study-hub`, with each hub's
+  own `exams/server.py` doing the grading through Claude Code. Only this computer can reach it; requests from other websites are refused.
+  `make-shortcut.sh` puts one "Study Hubs" shortcut on the Desktop (run once per laptop; done on the Mac, **still to do on the Linux laptop**).
+  The old per-hub ports 8642-8647 redirect here, and their saved progress is copied on the first visit. Log: `~/.cache/study-hubs/server.log`.
+- **Owner's button "Check for new lessons":** opens `/update` in the claude-remote app, which starts a task on the laptop that is on (`remote on`) with the skill
+  `update-study-hubs` (in ~/.claude-sync/skills; sources and last seen state there). On the public page it shows only in browsers that opened
+  `/update?setup` in that app once (the page keeps just a SHA-256 of the app's address); locally the address comes from `~/.config/study-hubs.json`.
+
+**Next:** nothing required.

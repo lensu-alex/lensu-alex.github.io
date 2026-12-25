@@ -3,68 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Study hubs · Computer Science, year 1</title>
-<meta name="description" content="Study sites for first-year Computer Science at the University of Bucharest: Python, Algebra, Calculus, Computer Systems Architecture, Tools and Techniques.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 5 5'><path fill='%232a5f92' d='M0 0h5v1H0z'/><path fill='%2334519a' d='M0 1h5v1H0z'/><path fill='%23a3432b' d='M0 2h5v1H0z'/><path fill='%231c6b57' d='M0 3h5v1H0z'/><path fill='%2338383a' d='M0 4h5v1H0z'/></svg>">
+<title>Study hubs · first-year Computer Science</title>
+<meta name="description" content="Lectures explained, exercises and practice exams for first-year Computer Science at the University of Bucharest: Python, Algebra, Calculus, Computer Systems Architecture, Web Technologies, Tools and Techniques.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 6'><path fill='%232a5f92' d='M0 0h3v2H0z'/><path fill='%234a4391' d='M3 0h3v2H3z'/><path fill='%23a3432b' d='M0 2h3v2H0z'/><path fill='%231c6b57' d='M3 2h3v2H3z'/><path fill='%2386305f' d='M0 4h3v2H0z'/><path fill='%2338383a' d='M3 4h3v2H3z'/></svg>">
+<link rel="preload" href="fonts/schibsted.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root { --bg: #f5f2ea; --ink: #1f1d1a; --muted: #6a655b; --serif: ui-serif, "New York", "Iowan Old Style", Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root { --bg: #141513; --ink: #ecebe5; --muted: #a3a097; } }
+@font-face { font-family: Schibsted; src: url(fonts/schibsted.woff2) format('woff2'); font-weight: 400 800; font-display: swap; }
+:root { --paper: #fff; --ink: #15171a; --soft: #5d6269; --rule: #d9dbde; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --paper: #111214; --ink: #eceded; --soft: #9a9fa6; --rule: #2d3034; } }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--sans); }
-header { padding: clamp(28px, 6vw, 72px) clamp(20px, 5vw, 72px) clamp(22px, 4vw, 44px); }
-h1 { margin: 0; font: 600 clamp(38px, 7vw, 84px)/1 var(--serif); letter-spacing: -.02em; }
-header p { margin: 14px 0 0; color: var(--muted); font-size: 18px; max-width: 56ch; }
-.hub { position: relative; overflow: hidden; background: var(--c); color: #fff; padding: clamp(24px, 3.6vw, 46px) clamp(20px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: end; }
-.hub h2 { margin: 0; font: 600 clamp(42px, 8.4vw, 112px)/.95 var(--serif); letter-spacing: -.025em; }
-.hub h2 a { color: inherit; text-decoration: none; }
-.hub h2 a::after { content: ''; position: absolute; inset: 0; }   /* the whole band is the link */
-.hub .full { margin: 12px 0 0; font-size: 17px; }
-.mark { position: absolute; right: clamp(12px, 4vw, 64px); top: 50%; transform: translateY(-50%); font: 700 clamp(120px, 24vw, 330px)/1 var(--mono); color: #fff; opacity: .1; pointer-events: none; user-select: none; transition: opacity .2s; }
-.hub:hover .mark { opacity: .2; }
-.links { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; max-width: 460px; }
-.links a { color: #fff; text-decoration: none; padding: 9px 15px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 9px; font-size: 15px; background: var(--c); }
-.links a:hover { background: #fff; color: #1f1d1a; }
-.links .go { background: #fff; color: #1f1d1a; border-color: #fff; font-weight: 600; }
-.links .go:hover { background: #f5f2ea; }
-.soon { opacity: .9; } .soon .full::after { content: ' · opening soon'; font-weight: 600; }
-a:focus-visible { outline: 3px solid #ffd95a; outline-offset: 2px; } .hub h2 a:focus-visible { outline: none; } .hub h2 a:focus-visible::after { outline: 4px solid #ffd95a; outline-offset: -8px; }
-#mine { margin: 22px 0 0; } #mine a { display: inline-block; padding: 11px 18px; border-radius: 9px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 16px; }
-footer { padding: 30px clamp(20px, 5vw, 72px) 60px; color: var(--muted); font-size: 15px; } footer a { color: inherit; }
-@media (max-width: 860px) { .hub { grid-template-columns: 1fr; } .links { justify-content: flex-start; } }
-@media (prefers-reduced-motion: reduce) { .mark { transition: none; } }
+body { margin: 0 auto; max-width: 1560px; padding: 0 clamp(18px, 3.2vw, 48px); background: var(--paper); color: var(--ink); font: 400 16px/1.45 Schibsted, system-ui, sans-serif; }
+a { color: inherit; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding: clamp(20px, 2.6vw, 34px) 0 clamp(16px, 2vw, 24px); }
+h1 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.012em; }
+header p { margin: 0; color: var(--soft); }
+#mine { margin-left: auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; }
+#mine[hidden] { display: none; }
+#mine a { font-weight: 600; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+main { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(26px, 3vw, 44px) clamp(18px, 2.2vw, 34px); }
+.plate { display: block; background: var(--c); color: #fff; text-decoration: none; overflow: hidden; }
+.plate svg { display: block; width: 100%; height: auto; }
+h2 { margin: 13px 0 0; font-size: clamp(25px, 2.1vw, 31px); line-height: 1.1; font-weight: 700; letter-spacing: -.024em; }
+h2 a { text-decoration: none; }
+.full { margin: 3px 0 0; color: var(--soft); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 9px 0 0; padding: 0; list-style: none; }
+.links a { display: inline-block; padding: 3px 0; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.links a:hover, h2 a:hover { text-decoration: underline; text-decoration-color: currentColor; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.links .go { font-weight: 700; text-decoration-color: currentColor; }
+a:focus-visible { outline: 3px solid #e8a300; outline-offset: 3px; }
+footer { margin-top: clamp(34px, 4vw, 56px); padding: 16px 0 40px; border-top: 1px solid var(--rule); color: var(--soft); font-size: 15px; }
+/* drawings */
+svg text { font-family: var(--mono); fill: #fff; }
+.dim { opacity: .55; } .faint { opacity: .28; }
+.cell { transition: opacity .18s, fill .18s; }
+#web rect, #web text { transition: all .35s cubic-bezier(.3, .7, .3, 1); }
+@media (max-width: 1040px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  header { display: block; } header p { margin-top: 2px; } #mine { margin: 12px 0 0; }
+  main { grid-template-columns: 1fr; gap: 0; }
+  .hub { display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule); }
+  .plate { grid-row: 1 / span 3; height: 104px; }
+  .plate svg { width: auto; height: 104px; margin-left: var(--shift, -68px); }
+  #web .dim { display: none; }
+  h2 { margin: 0; font-size: 24px; } .full { font-size: 15px; } .links { margin-top: 5px; gap: 2px 16px; } .links a { padding: 6px 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <header>
   <h1>Study hubs</h1>
-  <p>Computer Science, year 1, University of Bucharest. Pick a subject: lectures explained, quizzes, exercises and practice exams.</p>
-  <p id="mine" hidden></p>
+  <p>First-year Computer Science, University of Bucharest</p>
+  <div id="mine" hidden></div>
 </header>
 <main id="hubs"></main>
-<footer>Timetable and teachers: <a href="https://151fmi.com/">151fmi.com</a>. Your progress is saved in this browser.</footer>
+<footer>Timetable and teachers: <a href="https://151fmi.com/">151fmi.com</a>. Your progress stays in this browser.</footer>
+<noscript><ul><li><a href="/python-study-hub/">Python</a></li><li><a href="/algebra-study-hub/">Algebra</a></li><li><a href="/calculus-study-hub/">Calculus</a></li><li><a href="/csa-study-hub/">Computer Systems Architecture</a></li><li><a href="/web-study-hub/">Web Technologies</a></li><li><a href="/ttcs-study-hub/">Tools and Techniques</a></li></ul></noscript>
 <script>
 // key = the prefix each hub uses in localStorage (all hubs share this address, so their progress can be read here)
 const HUBS = [
-  { url: '/python-study-hub/', key: 'pa', name: 'Python', mark: 'py', c: '#2a5f92', full: 'Algorithms Programming', links: [['Learn', 'python.html'], ['Lab tests', 'python.html#/tests'], ['Exams', 'exams.html']] },
-  { url: '/algebra-study-hub/', key: 'alg', name: 'Algebra', mark: '∈', c: '#4a4391', full: 'Algebraic Structures in Computer Science', links: [['Exercises', '#/drills'], ['Flashcards', '#/cards'], ['Tests', 'exams.html']] },
-  { url: '/calculus-study-hub/', key: 'calc', name: 'Calculus', mark: '∫', c: '#a3432b', full: 'Differential and Integral Calculus', links: [['Exercises', '#/drills'], ['Flashcards', '#/cards'], ['Tests', 'exams.html']] },
-  { url: '/csa-study-hub/', key: 'csa', name: 'Architecture', mark: '0x', c: '#1c6b57', full: 'Computer Systems Architecture', links: [['Assembly', 'asm.html'], ['RISC-V', 'rv.html'], ['Colocviu', 'colocviu.html'], ['Exams', 'exams.html']] },
-  { url: '/ttcs-study-hub/', key: 'ttcs', name: 'Tools', mark: '$_', c: '#38383a', full: 'Tools and Techniques in Computer Science', links: [['Flashcards', '#/cards'], ['Podcast', '#/podcast'], ['Exams', 'exams.html']] },
+  { id: 'py', url: '/python-study-hub/', key: 'pa', name: 'Python', c: '#2a5f92', full: 'Algorithms Programming', links: [['Learn', 'python.html'], ['Lab tests', 'python.html#/tests'], ['Exams', 'exams.html']] },
+  { id: 'alg', url: '/algebra-study-hub/', key: 'alg', name: 'Algebra', c: '#4a4391', full: 'Algebraic Structures in Computer Science', links: [['Exercises', '#/drills'], ['Flashcards', '#/cards'], ['Exams', 'exams.html']] },
+  { id: 'calc', url: '/calculus-study-hub/', key: 'calc', name: 'Calculus', c: '#a3432b', full: 'Differential and Integral Calculus', links: [['Exercises', '#/drills'], ['Flashcards', '#/cards'], ['Exams', 'exams.html']] },
+  { id: 'csa', url: '/csa-study-hub/', key: 'csa', name: 'Architecture', c: '#1c6b57', full: 'Computer Systems Architecture', links: [['Assembly', 'asm.html'], ['RISC-V', 'rv.html'], ['Colocviu', 'colocviu.html'], ['Exams', 'exams.html']] },
+  { id: 'web', url: '/web-study-hub/', key: 'web', name: 'Web', c: '#86305f', full: 'Web Technologies', links: [['Learn', 'web.html'], ['Multiple choice', 'mcq.html'], ['Past papers', 'exams.html']] },
+  { id: 'ttcs', url: '/ttcs-study-hub/', key: 'ttcs', name: 'Tools', c: '#38383a', full: 'Tools and Techniques in Computer Science', links: [['Flashcards', '#/cards'], ['Podcast', '#/podcast'], ['Exams', 'exams.html']] },
 ];
-const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
-document.getElementById('hubs').innerHTML = HUBS.map(h => {
-  const last = h.soon ? null : read(h.key + '.last');
-  const ok = last && /^\w+$/.test(last.id) && Number.isInteger(last.n);
-  const go = ok ? `<a class="go" href="${h.url}#/doc/${last.id}/${last.n}">Continue reading, page ${last.n}</a>` : '';
-  return `<section class="hub${h.soon ? ' soon' : ''}" style="--c:${h.c}"><span class="mark" aria-hidden="true">${h.mark}</span>
-    <div><h2>${h.soon ? h.name : `<a href="${h.url}">${h.name}</a>`}</h2><p class="full">${h.full}</p></div>
-    ${h.soon ? '' : `<nav class="links" aria-label="${h.name}">${go}${h.links.map(l => `<a href="${h.url}${l[1]}">${l[0]}</a>`).join('')}</nav>`}</section>`;
-}).join('');
+const $ = (s, e = document) => e.querySelector(s), range = n => Array.from({ length: n }, (_, i) => i);
+const svg = (id, body) => `<svg id="${id}" viewBox="0 0 480 208" aria-hidden="true">${body}</svg>`;
 
-// The owner's own button. It appears only in a browser that was once opened through the owner's private app, which adds
-// #me=<its address>; only the fingerprint of that address is kept here. The app itself asks for a login.
-(async () => {
+/* ---------- one drawing per subject: t runs from 0 to 1 as the pointer crosses the plate ---------- */
+const DRAW = {
+  // binary search for 41: the part still in play stays bright
+  py(t) {
+    const a = [3, 8, 12, 19, 23, 30, 34, 41, 47, 52, 60], steps = [[0, 10], [6, 10], [6, 7], [7, 7]], [lo, hi] = steps[Math.min(3, Math.floor(t * 4))], mid = (lo + hi) >> 1, x = i => 42 + i * 36;
+    return `<text x="42" y="46" font-size="15" class="dim">x = 41</text>` + a.map((v, i) => `<g class="cell" opacity="${i < lo || i > hi ? .25 : 1}"><rect x="${x(i) + 1}" y="78" width="34" height="42" fill="${i === mid ? '#fff' : 'none'}" stroke="#fff" stroke-width="1.5"/><text x="${x(i) + 18}" y="105" font-size="16" text-anchor="middle" style="fill:${i === mid ? '#2a5f92' : '#fff'}">${v}</text></g>`).join('')
+      + `<text x="${x(mid) + 18}" y="66" font-size="13" text-anchor="middle">mid</text><path d="M${x(lo) + 1} 134v8H${x(hi) + 35}v-8" fill="none" stroke="#fff" stroke-width="1.5"/><text x="${(x(lo) + x(hi) + 36) / 2}" y="164" font-size="13" text-anchor="middle">${lo === hi ? 'found' : 'lo … hi'}</text>`;
+  },
+  // multiplication table of Z7 without 0: every row is a permutation
+  alg(t) {
+    const p = 7, s = 25, X = 165, Y = 32, r = 1 + Math.min(5, Math.floor(t * 6));
+    return range(6).map(i => i + 1).map(i => `<text x="${X - 16}" y="${Y + i * s - 8}" font-size="13" text-anchor="middle" class="${i === r ? '' : 'dim'}">${i}</text><text x="${X + i * s - 12}" y="${Y - 9}" font-size="13" text-anchor="middle" class="dim">${i}</text>` + range(6).map(j => j + 1).map(j => { const v = i * j % p, on = v === 1; return `<rect x="${X + (j - 1) * s}" y="${Y + (i - 1) * s}" width="${s - 2}" height="${s - 2}" fill="#fff" opacity="${on ? 1 : .08 + v * .055 + (i === r ? .16 : 0)}"/><text x="${X + j * s - 13.5}" y="${Y + i * s - 8.5}" font-size="13" text-anchor="middle" style="fill:${on ? '#4a4391' : '#fff'}">${v}</text>`; }).join('')).join('');
+  },
+  // midpoint sums for the area under a curve
+  calc(t) {
+    const n = 4 + Math.round(t * 26), f = x => 60 + 34 * Math.sin(x * 5.2 + .4) + 62 * x, X = 48, W = 384, B = 172, y = u => B - f(u);
+    return range(n).map(i => { const u = (i + .5) / n; return `<rect x="${(X + i * W / n).toFixed(1)}" y="${y(u).toFixed(1)}" width="${(W / n - (n < 16 ? 2 : 1)).toFixed(1)}" height="${f(u).toFixed(1)}" fill="#fff" opacity=".3"/>`; }).join('')
+      + `<path d="M${range(97).map(i => `${X + i * 4} ${y(i / 96).toFixed(1)}`).join('L')}" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M30 ${B}H450M${X} 186V26" stroke="#fff" stroke-width="1.2" opacity=".6"/><text x="${X + 12}" y="42" font-size="15">n = ${n}</text>`;
+  },
+  // one byte in binary, hex and decimal
+  csa(t) {
+    const v = (0x2a + Math.round(t * 213)) & 255, w = 44, X = 64;
+    return `<text x="${X}" y="48" font-size="15" class="dim">%al</text><text x="${X + 8 * w}" y="48" font-size="15" text-anchor="end" class="dim">${v}</text>` + range(8).map(i => { const b = v >> (7 - i) & 1; return `<rect x="${X + i * w + (i > 3 ? 4 : 0) - 2}" y="64" width="${w - 4}" height="52" fill="#fff" fill-opacity="${b ? 1 : 0}" stroke="#fff" stroke-width="1.5"/><text x="${X + i * w + (i > 3 ? 4 : 0) + 18}" y="97" font-size="20" text-anchor="middle" style="fill:${b ? '#1c6b57' : '#fff'}">${b}</text>`; }).join('')
+      + [v >> 4, v & 15].map((h, k) => `<path d="M${X - 2 + k * (4 * w + 4)} 126v7h${4 * w - 4}v-7" fill="none" stroke="#fff" stroke-width="1.5"/><text x="${X + k * (4 * w + 4) + 2 * w - 4}" y="164" font-size="24" text-anchor="middle">${h.toString(16)}</text>`).join('');
+  },
+  // the box model: padding grows with the pointer
+  web(t) {
+    const p = Math.round(8 + t * 24), box = (x, y, w, h, o, dash) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff" fill-opacity="${o}" stroke="#fff" stroke-width="1.5" ${dash ? 'stroke-dasharray="4 4"' : ''}/>`, cw = 150, ch = 38, cx = 240 - cw / 2, cy = 104 - ch / 2, bx = cx - p - 14, by = cy - p, bw = cw + 2 * p + 28, bh = ch + 2 * p;
+    return box(bx - 34, by - 24 + 2, bw + 68, bh + 44, 0, 1) + box(bx, by, bw, bh, .22) + box(cx, cy, cw, ch, 1) + `<text x="240" y="109" font-size="14" text-anchor="middle" style="fill:#86305f">content</text><text x="${bx - 26}" y="${by - 7}" font-size="12" class="dim">margin</text><text x="${bx + bw + 40}" y="${108}" font-size="12">${p}px</text>`;
+  },
+  // a pipeline, one stage after another
+  ttcs(t) {
+    const cmd = ['ls -l', 'sort -nk5', 'tail -2'], k = Math.min(2, Math.floor(t * 3)), F = [['notes.txt', 812], ['main.c', 4096], ['a.out', 16784], ['Makefile', 230]], rows = [F, F.slice().sort((a, b) => a[1] - b[1]), F.slice().sort((a, b) => a[1] - b[1]).slice(-2)][k];
+    let x = 62; const line = cmd.map((c, i) => { const s = `<text x="${x}" y="52" font-size="16" class="${i > k ? 'faint' : ''}">${(i ? '| ' : '') + c}</text>`; x += ((i ? 2 : 0) + c.length + 1) * 9.7; return s; }).join('');
+    return `<text x="42" y="52" font-size="16" class="dim">$</text>${line}` + rows.map((r, i) => `<text x="150" y="${88 + i * 24}" font-size="15" text-anchor="end" class="dim">${r[1]}</text><text x="168" y="${88 + i * 24}" font-size="15">${r[0]}</text>`).join('');
+  },
+};
+const START = { py: 0, alg: .4, calc: .3, csa: 0, web: .45, ttcs: .9 }, SHIFT = { py: -68, alg: -68, calc: -16, csa: -20, web: -68, ttcs: -14 };
+
+const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+function draw() {
+  $('#hubs').innerHTML = HUBS.map(h => {
+    const last = read(h.key + '.last'), ok = last && /^\w+$/.test(last.id) && Number.isInteger(last.n);
+    const go = ok ? `<li><a class="go" href="${h.url}#/doc/${last.id}/${last.n}">Continue, page ${last.n}</a></li>` : '';
+    return `<section class="hub" style="--c:${h.c};--shift:${SHIFT[h.id]}px"><a class="plate" href="${h.url}" tabindex="-1" aria-hidden="true">${svg(h.id, DRAW[h.id](START[h.id]))}</a>
+      <h2><a href="${h.url}">${h.name}</a></h2><p class="full">${h.full}</p>
+      <ul class="links">${go}${h.links.map(l => `<li><a href="${h.url}${l[1]}">${l[0]}</a></li>`).join('')}</ul></section>`;
+  }).join('');
+  HUBS.forEach(h => {
+    const el = $('#' + h.id), pl = el.parentNode; let was = '';
+    const set = t => { const s = DRAW[h.id](Math.max(0, Math.min(1, t))); if (s !== was) el.innerHTML = was = s; };
+    pl.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { const r = pl.getBoundingClientRect(); set((e.clientX - r.left) / r.width); } });
+    pl.addEventListener('pointerleave', () => set(START[h.id]));
+  });
+}
+draw();
+
+/* ---------- only for the owner ---------- */
+const mine = $('#mine'), add = html => { mine.insertAdjacentHTML('beforeend', html); mine.hidden = false; };
+const button = host => add(`<a href="https://${host}/update">Check for new lessons</a>`);
+if (location.port) (async () => {
+  // opened through local/server.py on the owner's laptop: exams there are corrected by Claude Code
+  const me = await fetch('local.json').then(r => r.ok ? r.json() : null).catch(() => null); if (!me) return;
+  if (me.app && /^[a-z0-9.-]+$/.test(me.app)) button(me.app);
+  const on = Object.values(me.grader); add(`<span>${on.length && on.every(Boolean) ? 'Claude corrects your exams here' : 'Exams are saved, but Claude Code was not found'}</span>`);
+  // once: bring over what was saved under the old one-hub addresses
+  if (localStorage.getItem('hubs.moved')) return;
+  addEventListener('message', e => {
+    if (!/^http:\/\/localhost:864[2-7]$/.test(e.origin) || !e.data || !e.data.hubProgress) return;
+    for (const [k, v] of Object.entries(e.data.hubProgress)) if (localStorage.getItem(k) === null) localStorage.setItem(k, v);
+    localStorage.setItem('hubs.moved', '1'); draw();
+  });
+  Object.keys(me.old).forEach(p => { const f = document.createElement('iframe'); f.hidden = true; f.src = `http://localhost:${p}/local-export.html`; document.body.append(f); });
+})();
+else (async () => {
+  // The button appears only in a browser that was once opened through the owner's private app, which adds #me=<its address>;
+  // only the fingerprint of that address is kept here. The app itself asks for a login.
   const me = /^#me=([a-z0-9.-]+)$/.exec(location.hash);
   if (me) history.replaceState(null, '', location.pathname);
   let host = me && me[1];
@@ -73,10 +158,8 @@ document.getElementById('hubs').innerHTML = HUBS.map(h => {
   const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(host)));
   if ([...sum].map(b => b.toString(16).padStart(2, '0')).join('') !== 'f0c9ba62725fcab337864130d7c16a8fb1972825313d8f45489d19556f5636c8') return;
   try { localStorage.setItem('hubs.me', host); } catch (e) {}
-  const a = document.createElement('a'), p = document.getElementById('mine');
-  a.href = 'https://' + host + '/update'; a.textContent = 'Check for new lessons'; p.append(a); p.hidden = false;
+  button(host);
 })();
 </script>
-<noscript><ul><li><a href="/python-study-hub/">Python</a></li><li><a href="/algebra-study-hub/">Algebra</a></li><li><a href="/calculus-study-hub/">Calculus</a></li><li><a href="/csa-study-hub/">Computer Systems Architecture</a></li><li><a href="/ttcs-study-hub/">Tools and Techniques</a></li></ul></noscript>
 </body>
 </html>
