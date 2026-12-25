@@ -12,4 +12,6 @@ Front page of all study hubs: https://lensu-alex.github.io/ (this repo, `index.h
   `update-study-hubs` (in ~/.claude-sync/skills; sources and last seen state there). On the public page it shows only in browsers that opened
   `/update?setup` in that app once (the page keeps just a SHA-256 of the app's address); locally the address comes from `~/.config/study-hubs.json`.
 
+**Linux laptop:** the hubs must sit next to this repo and be named `<name>-study-hub`; an older TTCS clone there is called `TTCS-Course` (rename it, or add the path to `~/.claude-sync/paths.local`).
+
 **Next:** nothing required.
