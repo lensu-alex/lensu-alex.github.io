@@ -3,18 +3,20 @@
 HERE=$(cd "$(dirname "$0")" && pwd)
 DESK=$(xdg-user-dir DESKTOP 2>/dev/null || echo "$HOME/Desktop")
 if [ "$(uname)" = Darwin ]; then
-  APP="$DESK/Exam Prep.app"
-  rm -rf "$APP"
+  # Built and signed in a temporary folder: signing fails on a Desktop that iCloud syncs.
+  W=$(mktemp -d); APP="$W/Exam Prep.app"
   osacompile -o "$APP" -e "do shell script quoted form of \"$HERE/start.sh\" & \" >/dev/null 2>&1\""
-  T=$(mktemp -d)/icon.iconset; mkdir -p "$T"
+  T="$W/icon.iconset"; mkdir -p "$T"
   for s in 16 32 128 256 512; do
     sips -z $s $s "$HERE/icon.png" --out "$T/icon_${s}x$s.png" >/dev/null
     sips -z $((s * 2)) $((s * 2)) "$HERE/icon.png" --out "$T/icon_${s}x$s@2x.png" >/dev/null
   done
   iconutil -c icns "$T" -o "$APP/Contents/Resources/applet.icns" && rm -f "$APP/Contents/Resources/Assets.car"
   /usr/libexec/PlistBuddy -c "Delete :CFBundleIconName" "$APP/Contents/Info.plist" 2>/dev/null
-  codesign --force -s - "$APP" 2>/dev/null; touch "$APP"
-  echo "Created $APP"
+  xattr -cr "$APP"
+  codesign --force -s - "$APP" 2>/dev/null && codesign --verify "$APP" || { echo "Signing failed" >&2; exit 1; }
+  rm -rf "$DESK/Exam Prep.app"; mv "$APP" "$DESK/" && touch "$DESK/Exam Prep.app"; rm -rf "$W"
+  echo "Created $DESK/Exam Prep.app"
 else
   F="$DESK/exam-prep.desktop"
   cat > "$F" <<EOT
